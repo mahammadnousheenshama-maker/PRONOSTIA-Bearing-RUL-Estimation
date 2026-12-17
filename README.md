@@ -7,9 +7,9 @@ A beginner-friendly Python project for estimating bearing remaining useful life 
 - `src/` — Python source code for validation, data loading, manifest generation, features and reference models.
 - `tests/` — small synthetic tests for the data pipeline; these do not train models.
 - `dataset_audit/` — initial audit and generated Markdown/JSON validation reports.
-- `experiment_results/` — reserved for future model metrics and experiment summaries.
-- `figures/` — reserved for plots and figures.
-- `logs/` — reserved for run logs.
+- `experiment_results/` – stores model evaluation metrics, predictions and experiment summaries.
+- `figures/` – stores plots and figures generated during experiments.
+- `logs/` – stores experiment and execution logs.
 - `documentation/` — data-format notes and project documentation.
 - `phm-ieee-2012-data-challenge-dataset-master/` — supplied dataset. Keep this folder read-only; do not rename or reorganize its files.
 
@@ -86,5 +86,30 @@ Acceleration files (`acc_#####.csv`) have six fields per row, but their delimite
 
 `Test_set` and `Full_Test_Set` contain overlapping bearing IDs. Keep them separate when preparing evaluation data unless the assignment instructions specify how they should be combined.
 
+## Final evaluation results
 
+Final evaluation was conducted on 11 held-out PRONOSTIA bearings, with 17,355 prediction snapshots for each model.
+
+### Bearing-macro metrics
+
+| Model | RMSE | MAE |
+|---|---:|---:|
+| Model A | 0.292674 | 0.232529 |
+| Model A+I1 | 0.293691 | 0.241284 |
+| Model C | 0.250525 | 0.204485 |
+
+Model C achieved the lowest bearing-macro RMSE and MAE among the three evaluated models.
+
+The proposed initial-condition improvement (A+I1) did not improve the primary bearing-macro RMSE compared with Model A on the final test set. Therefore, the predefined improvement hypothesis was not supported.
+
+### Reproducibility
+
+- Dataset: FEMTO-ST PRONOSTIA bearing run-to-failure dataset.
+- Development evaluation: six leave-one-bearing-out folds.
+- Final evaluation: eleven held-out bearings.
+- Random seed: 42.
+- Preprocessing and feature selection were fitted using development data.
+- Final evaluation used one fitted model per solution.
+
+The reported methods are practical approximations of the cited research architectures, not exact reproductions.
 
